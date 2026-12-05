@@ -130,6 +130,7 @@
   /* ---------- pop-ups: one normal (after 35 s or half the page), one exit intent, one bottom bar ----------
      Each shows once per visit (sessionStorage). Never two at once. ?pop=join|exit|bar shows one for checking. */
   (() => {
+    if (document.querySelector(".paypage")) return;    // no pop-ups on the pay page (5 Dec)
     const q = new URLSearchParams(location.search), force = q.get("pop");
     const key = (k) => "ae-pop-" + k;
     const seen = (k) => { try { return sessionStorage.getItem(key(k)); } catch (e) { return null; } };

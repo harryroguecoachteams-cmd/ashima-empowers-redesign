@@ -849,3 +849,5 @@ h1 em,h2 em,h3 em{color:var(--em-2)}
 .paysteps li::before{content:counter(ps);position:absolute;left:18px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--em);color:#F6EEDC;display:grid;place-items:center;font-weight:700;font-size:15px}
 .paysteps b{display:block}
 .pnote{margin-top:18px;font-size:15px;color:var(--muted);max-width:56ch}
+/* the pay page keeps one action: no sticky booking bar, no WhatsApp bubble (its own text link stays) */
+body:has(.paypage) .sticky, body:has(.paypage) .wafloat, body:has(.paypage) .popbar{display:none!important}
