@@ -851,3 +851,59 @@ h1 em,h2 em,h3 em{color:var(--em-2)}
 .pnote{margin-top:18px;font-size:15px;color:var(--muted);max-width:56ch}
 /* the pay page keeps one action: no sticky booking bar, no WhatsApp bubble (its own text link stays) */
 body:has(.paypage) .sticky, body:has(.paypage) .wafloat, body:has(.paypage) .popbar{display:none!important}
+
+/* =====================================================================
+   PREMIUM PASS (5 Dec, Harsh: "more elegant and premium")
+   Three surfaces only: ivory base, warm parchment for alternate sections, deep emerald for the big moments
+   (edged with a fine gold line). Darker body text, lighter headings, richer gold buttons.
+   Signature: a faint gold North Indian kundli (the square chart she reads) drawn behind the hero video.
+   ===================================================================== */
+:root{
+  --cream:#FBF8F2; --paper:#FFFEFB; --blush:#F4EEE4; --sage:#F4EEE4; --sand:#EFE7DA; --rose:#EFE6D6; --butter:#F1E8D6;
+  --gold:#C29B4F; --gold-d:#94702A; --gold-l:#E6D5A8; --hair:rgba(184,145,63,.26);
+  --ink:#1C1A17; --muted:#534B43; --line:rgba(28,26,23,.11);
+  --lift:0 1px 1px rgba(28,26,23,.04),0 22px 44px -30px rgba(15,61,53,.42);
+}
+body{background:var(--cream)}
+section{padding:clamp(80px,9.5vw,136px) 0}
+h1,h2{font-weight:400}
+h2{letter-spacing:-.022em}
+.lead{color:var(--muted)}
+/* header: ivory glass */
+.nav{background:rgba(251,248,242,.93);border-bottom-color:var(--hair)}
+/* buttons: deeper antique gold with a soft top light; quiet emerald outline for the second choice */
+.btn{font-weight:600;letter-spacing:.012em}
+.btn:not(.btn-line){background:linear-gradient(180deg,#DFC27F 0%,#C79F55 46%,#AA843D 100%);border-color:#A27C36;color:#18120A;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 24px -16px rgba(122,88,28,.95)}
+.btn:not(.btn-line):hover{background:var(--em);border-color:var(--em);color:#FFF8EA;box-shadow:0 12px 26px -16px rgba(10,43,37,.9)}
+.btn-line{border-width:1px;border-color:rgba(15,61,53,.55);color:var(--em)}
+.btn-line:hover{border-color:var(--em)}
+.b-rose .btn-line,.foot .btn-line{border-color:rgba(233,215,166,.6);color:#F6EEDC}
+/* the emerald bands get a fine gold edge, like the rim of a gilded page */
+.ribbon{box-shadow:inset 0 1px 0 rgba(201,160,74,.55)}
+.joinme{box-shadow:inset 0 -1px 0 rgba(201,160,74,.4)}
+.b-rose{box-shadow:inset 0 1px 0 rgba(201,160,74,.55),inset 0 -1px 0 rgba(201,160,74,.55)}
+.foot{box-shadow:inset 0 1px 0 rgba(201,160,74,.55)}
+.ebar{box-shadow:inset 0 -1px 0 rgba(201,160,74,.35)}
+/* two parchment sections in a row get a gold hairline between them */
+section.b-blush + section.b-blush{border-top:1px solid var(--hair)}
+/* hero: no diagonal stripe; a warm glow and the kundli behind the video */
+.hero9{background:radial-gradient(70% 55% at 50% 78%,rgba(230,213,168,.38) 0%,rgba(230,213,168,0) 70%)}
+.hero9::before{display:none}
+.qual{background:transparent;border:1px solid rgba(184,145,63,.55);border-radius:999px;padding:10px 24px;font:600 12.5px/1.4 var(--body);letter-spacing:.16em;color:var(--em-2)}
+.hero9 h1{font-weight:400;letter-spacing:-.02em}
+.hero9 .chart{position:relative;isolation:isolate;width:min(780px,100%);margin-top:clamp(34px,4vw,50px)}
+.hero9 .chart::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:150%;height:114%;translate:-50% -50%;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='%23B8913F' stroke-width='1' vector-effect='non-scaling-stroke' d='M.5 .5H99.5V99.5H.5ZM.5 .5L99.5 99.5M99.5 .5L.5 99.5M50 .5L99.5 50L50 99.5L.5 50Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  opacity:.6;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
+.hero9 .chart .vsl9{margin-top:0;width:100%;box-shadow:0 0 0 1px rgba(184,145,63,.45),0 34px 60px -36px rgba(15,61,53,.55)}
+/* cards and media: one hairline, one soft lift */
+.rcard:not(.g),.tier,.ecard,.formcard,.paysteps li{border-color:var(--hair);box-shadow:var(--lift)}
+.vcard .poster,.portrait .main,.cframe,.pic img{box-shadow:0 0 0 1px rgba(184,145,63,.22),0 22px 44px -30px rgba(15,61,53,.5)}
+.portrait .inset{border-color:var(--cream)}
+.mrow.pop{background:var(--butter);box-shadow:inset 0 0 0 1px rgba(184,145,63,.35)}
+.tier.vip{border-color:var(--gold)}
+/* quieter small print */
+.nomed,.trust{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.btn,.vcard .poster img,.vsl9 img{transition:none}}
+@media (max-width:640px){.qual{font-size:11.5px;letter-spacing:.08em;padding:9px 16px}}
